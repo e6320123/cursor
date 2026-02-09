@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="bookkeeping.png" type="image/x-icon">
+    <title>個人理財記帳表(Cursor版)</title>
+</head>
+<body>
+  
+  <div class="contain">
+    <div class="ctrl_area">
+      <div class="save_local">
+        <button id="saveLocal">存入localStorage</button>
+      </div>
+      <div id="right2">
+        <input id="sel" type="range" max="12" min="1">
+        <input id="sel_btn_save" type="button" onclick="eval('save_'+sel.value+'.click()');" value="月份">
+        <!-- <input id="sel_btn_load" type="button" onclick="eval('load_'+sel.value+'.click()');" value="月份"> -->
+      </div>
+      <div class="right3">1&nbsp;&nbsp;2&nbsp;&nbsp;3&nbsp;&nbsp;4&nbsp;&nbsp;5&nbsp;&nbsp;6&nbsp;&nbsp;7&nbsp;&nbsp;8&nbsp;&nbsp;9&nbsp;&nbsp;0&nbsp;&nbsp;1&nbsp;&nbsp;2
+      </div>
+      <div class="q_btn_area">
+        <button onclick="quick_btn(this, '81000');">薪水</button>
+        <button onclick="quick_btn(this, '550');">瓦斯</button>
+        <button onclick="quick_btn(this, '275');">水費</button>
+        <button onclick="quick_btn(this, '750');">電費</button>
+        <button onclick="quick_btn(this, '375');">卡費</button>
+        <button onclick="quick_btn(this, '2800');">吃喝加油</button>
+      </div>
+  </div>
+    <div class="left_area list-area">
+      <div id="right" style="display: none;"></div>
+      <div id="left">
+        <span id="saveTitle"></span>
+        <div class="list-toolbar">
+          <button id="addField">增加一列</button>
+          <button id="subField">減少一列</button>
+          <span class="toolbar-hint">點擊列表中的金額或名目即可編輯</span>
+        </div>
+        <ul id="showList"></ul>
+        <div class="total-row">
+          <div>合計</div>
+          <hr>
+          <div id="showTotal">&ensp;</div>
+        </div>
+      </div>
+    </div>
+    <div class="calc_area">
+        <div class="calc-btns">
+          <button id="equal">加總</button>
+          <button id="clear">清除</button>
+        </div>
+        <div id="inputArea" style="display:none;"></div>
+    </div>
+  </div>  
+ 
+
+    <xmp id="list_proto" style="display:none;">
+      <li class="list-row">
+        <div id="listCash_*" class="cell-amount align_right" name="list" title="點擊編輯金額"></div>
+        <div id="listTitle_*" class="cell-title" title="點擊編輯名目"></div>
+      </li>
+    </xmp>
+    <xmp id="input_proto" style="display:none;">
+      <div class="write_area">
+        <input id="inputCash_*" name="input" type="text" placeholder="金額">
+        <input id="inputTitle_*" name="inputTitle" type="text" placeholder="名目">
+      </div>
+    </xmp>
+    <xmp id="save_proto" style="display:none;">
+      <button id="save_*">存入*</button>
+      <button id="load_*">載入*</button>
+      <br>
+    </xmp>
+      
+
+    <script src="myTool.js"></script>
+    <script src="util.js"></script>
+    <script src="listen.js"></script>
+    <script src="calc.js"></script>
+</body>
+</html>
